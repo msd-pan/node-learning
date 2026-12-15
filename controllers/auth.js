@@ -9,11 +9,11 @@ const postmark = require("postmark");
 
 const { validationResult } = require("express-validator");
 // Send an email:
-const client = new postmark.Client("d594640e-45a8-4111-98ad-4124c0ab8167");
+const client = new postmark.Client(process.env.POSTMARK_SERVER_TOKEN);
 
 const getMessage = (email, subject, body) => {
   return {
-    From: "jixiao.pan@msdcorp.co.jp",
+    From: process.env.POSTMARK_FROM,
     To: email,
     Subject: subject,
     TextBody: body,
@@ -27,7 +27,7 @@ const sendEmail = async (email, subject, body) => {
     console.log("Test email sent successfully");
   } catch (error) {
     console.error("Error sending test email");
-    console.error(error);
+    console.error("Check the Postmark test configuration.");
   }
 };
 

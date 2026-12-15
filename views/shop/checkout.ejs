@@ -20,11 +20,11 @@
                 <button id="order-btn" class="btn">ORDER</button>
                 <script src="https://js.stripe.com/v3/"></script>
                 <script>
-                    let scripe=Stripe('pk_test_51QtLvKP86VCtIigPVVsrgOwTsLLhhU6a9Olk66YdZYTfyOq1K8OtiXsD2lsfcdoJTtslcHOfkgqdAgTqL8CD9D7X00zKekrj23')
+                    const stripeClient = Stripe('<%= stripePublicKey %>')
 
                     let orderBtn=document.getElementById('order-btn')
                     orderBtn.addEventListener('click',()=>{
-                        scripe.redirectToCheckout({sessionId:''})
+                        stripeClient.redirectToCheckout({sessionId:''})
                     })
                 </script>
             </div>

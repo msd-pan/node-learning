@@ -1,8 +1,16 @@
 # 忽略 node_modules 文件夹
 node_modules/
 
-# 忽略环境配置文件
-
+# Local configuration and generated files
+.env
+.env.*
+!.env.example
+nodemon.json
+*.key
+*.cert
+*.pem
+data/invoices/*.pdf
+.DS_Store
 
 # 忽略日志文件
 *.log
@@ -10,4 +18,3 @@ node_modules/
 # 忽略特定文件夹
 /build/
 /dist/
-
